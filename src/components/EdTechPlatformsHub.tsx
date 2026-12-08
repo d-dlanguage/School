@@ -892,45 +892,6 @@ export const EdTechPlatformsHub: React.FC<EdTechPlatformsHubProps> = ({
           )}
         </div>
       </div>
-
-      {/* fo.ru HTML embed helper */}
-      <div className="rounded-2xl border border-[#2D332B]/10 bg-white p-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-sm font-semibold text-[#2D332B]">
-              Вставка на конструктор fo.ru
-            </p>
-            <p className="mt-1 text-xs text-[#5F665D]">
-              Если вы переносите интерактивный тест на сайт fo.ru, используйте готовый HTML-фрагмент
-              для блока «HTML-код».
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowFoGuide((prev) => !prev)}
-            className="inline-flex cursor-pointer items-center gap-1.5 self-start rounded-xl border border-[#2D332B]/15 px-4 py-2 text-xs font-medium text-[#2D332B] whitespace-nowrap transition-colors hover:bg-[#EFEAE0]"
-          >
-            <Code2 className="h-3.5 w-3.5 text-[#6F826E]" aria-hidden="true" />
-            <span>{showFoGuide ? 'Скрыть код' : 'Показать HTML-код для fo.ru'}</span>
-          </button>
-        </div>
-
-        {showFoGuide && (
-          <div className="mt-5 space-y-3 border-t border-[#2D332B]/10 pt-5">
-            <pre className="overflow-x-auto rounded-xl bg-[#F9F7F3] p-4 font-mono text-xs leading-relaxed text-[#2D332B]">
-              <code>{foEmbedSnippet}</code>
-            </pre>
-            <button
-              type="button"
-              onClick={handleCopyFo}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#6F826E] px-4 py-2 text-xs font-medium text-white hover:bg-[#596B58]"
-            >
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{copiedFoCode ? 'HTML-код скопирован' : 'Скопировать HTML-код'}</span>
-            </button>
-          </div>
-        )}
-      </div>
     </div>
   );
 };
