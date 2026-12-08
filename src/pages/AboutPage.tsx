@@ -145,12 +145,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="max-w-2xl">
             <p className="text-sm text-[#6F826E]">Команда и преподаватели</p>
             <h2 className="mt-2 font-display text-3xl font-semibold text-[#2D332B] sm:text-4xl">
-              Место для команды проекта
+              Создатели и преподаватели D&amp;D Languages
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#5F665D]">
-              Мы не размещаем вымышленные биографии и чужие фотографии. Ниже подготовлены
-              редактируемые заглушки: вы можете заполнить реальные имена, роли и специализацию
-              прямо здесь — изменения сохранятся в этом браузере.
+              Проект развивают его основательницы и преподаватели английского и арабского
+              направлений. При необходимости любую карточку можно дополнить прямо в интерфейсе.
             </p>
           </div>
 
@@ -161,7 +160,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               className="inline-flex cursor-pointer items-center gap-1.5 self-start rounded-xl border border-[#2D332B]/15 bg-white px-4 py-2 text-xs font-medium text-[#5F665D] transition-colors hover:bg-[#EFEAE0] hover:text-[#2D332B]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Вернуть заглушки</span>
+              <span>Сбросить изменения</span>
             </button>
           )}
         </div>
@@ -278,9 +277,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
                     <div className="mt-6 flex items-center justify-between border-t border-[#2D332B]/10 pt-4">
                       <span className="text-xs text-[#5F665D]">
-                        {member.isPlaceholder
-                          ? 'Редактируемая заглушка'
-                          : 'Заполнено для презентации'}
+                        Команда D&amp;D Languages
                       </span>
                       <button
                         type="button"

@@ -53,10 +53,10 @@ export default function App() {
   const [prefill, setPrefill] = useState<EnrollmentPrefill | null>(null);
 
   const [teamSlots, setTeamSlots] = useState<TeamMemberSlot[]>(() =>
-    readStorage('dd_team_slots', DEFAULT_TEAM_SLOTS)
+    readStorage('dd_team_slots_v2', DEFAULT_TEAM_SLOTS)
   );
   const [contactSlots, setContactSlots] = useState<ContactChannelSlot[]>(() =>
-    readStorage('dd_contact_slots', DEFAULT_CONTACT_SLOTS)
+    readStorage('dd_contact_slots_v2', DEFAULT_CONTACT_SLOTS)
   );
   const [embeds, setEmbeds] = useState<Partial<Record<PlatformKey, string>>>(() =>
     readStorage('dd_edtech_embeds', {})
@@ -87,7 +87,7 @@ export default function App() {
   const handleUpdateTeamSlots = (slots: TeamMemberSlot[]) => {
     setTeamSlots(slots);
     try {
-      localStorage.setItem('dd_team_slots', JSON.stringify(slots));
+      localStorage.setItem('dd_team_slots_v2', JSON.stringify(slots));
     } catch {
       // ignore storage errors
     }
@@ -96,7 +96,7 @@ export default function App() {
   const handleResetTeamSlots = () => {
     setTeamSlots(DEFAULT_TEAM_SLOTS);
     try {
-      localStorage.removeItem('dd_team_slots');
+      localStorage.removeItem('dd_team_slots_v2');
     } catch {
       // ignore
     }
@@ -105,7 +105,7 @@ export default function App() {
   const handleUpdateContactSlots = (slots: ContactChannelSlot[]) => {
     setContactSlots(slots);
     try {
-      localStorage.setItem('dd_contact_slots', JSON.stringify(slots));
+      localStorage.setItem('dd_contact_slots_v2', JSON.stringify(slots));
     } catch {
       // ignore
     }
@@ -114,7 +114,7 @@ export default function App() {
   const handleResetContactSlots = () => {
     setContactSlots(DEFAULT_CONTACT_SLOTS);
     try {
-      localStorage.removeItem('dd_contact_slots');
+      localStorage.removeItem('dd_contact_slots_v2');
     } catch {
       // ignore
     }
@@ -175,6 +175,7 @@ export default function App() {
             prefill={prefill}
             onClearPrefill={() => setPrefill(null)}
             onNavigate={handleNavigate}
+            teamSlots={teamSlots}
             contactSlots={contactSlots}
             onUpdateContactSlots={handleUpdateContactSlots}
             onResetContactSlots={handleResetContactSlots}

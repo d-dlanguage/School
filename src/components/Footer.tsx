@@ -71,22 +71,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, contactSlots }) => {
             <h2 className="font-sans text-xs font-semibold tracking-[0.06em] text-[#5F665D]">
               Связь и проект
             </h2>
-            <ul className="mt-4 space-y-3 text-sm">
-              {contactSlots.slice(0, 3).map((slot) => (
-                <li key={slot.id} className="flex flex-col">
-                  <span className="text-xs text-[#5F665D]">{slot.label}</span>
-                  <span
-                    className={
-                      slot.isPlaceholder
-                        ? 'text-[#5F665D] italic'
-                        : 'font-medium text-[#2D332B]'
-                    }
-                  >
-                    {slot.value}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4 text-sm">
+              <span className="block text-xs text-[#5F665D]">Электронная почта</span>
+              <a
+                href={`mailto:${
+                  contactSlots.find((s) => s.id === 'email')?.value ??
+                  'shershulyaaaa@gmail.com'
+                }`}
+                className="mt-1 inline-block font-medium text-[#2D332B] transition-colors hover:text-[#6F826E]"
+              >
+                {contactSlots.find((s) => s.id === 'email')?.value ??
+                  'shershulyaaaa@gmail.com'}
+              </a>
+            </div>
             <button
               type="button"
               onClick={() => onNavigate('contacts')}
@@ -99,7 +96,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, contactSlots }) => {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#2D332B]/10 pt-6 text-xs text-[#5F665D] sm:flex-row sm:items-center">
           <p>D&amp;D Languages — LIVE THE LANGUAGE. Студенческий проект концепции языковой школы.</p>
-          <p>Контактные данные и профили команды заполняются перед запуском.</p>
         </div>
       </div>
     </footer>

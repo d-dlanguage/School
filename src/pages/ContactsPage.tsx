@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Copy, Info, Pencil, RotateCcw } from 'lucide-react';
-import { ContactChannelSlot, EnrollmentPrefill, PageId } from '../types';
+import { AlertCircle, CheckCircle2, Copy, Pencil, RotateCcw } from 'lucide-react';
+import { ContactChannelSlot, EnrollmentPrefill, PageId, TeamMemberSlot } from '../types';
 
 interface ContactsPageProps {
   prefill: EnrollmentPrefill | null;
   onClearPrefill: () => void;
   onNavigate: (page: PageId) => void;
+  teamSlots: TeamMemberSlot[];
   contactSlots: ContactChannelSlot[];
   onUpdateContactSlots: (slots: ContactChannelSlot[]) => void;
   onResetContactSlots: () => void;
@@ -40,6 +41,7 @@ export const ContactsPage: React.FC<ContactsPageProps> = ({
   prefill,
   onClearPrefill,
   onNavigate,
+  teamSlots,
   contactSlots,
   onUpdateContactSlots,
   onResetContactSlots,
@@ -166,7 +168,7 @@ export const ContactsPage: React.FC<ContactsPageProps> = ({
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-        {/* Left: Editable Contact Channels */}
+        {/* Left: Teachers & Contact Channels */}
         <div className="space-y-6 lg:col-span-5">
           <div className="rounded-2xl border border-[#2D332B]/10 bg-white p-7">
             <div className="flex items-center justify-between gap-4 border-b border-[#2D332B]/10 pb-4">
@@ -175,7 +177,7 @@ export const ContactsPage: React.FC<ContactsPageProps> = ({
                   Каналы связи
                 </h2>
                 <p className="mt-0.5 text-xs text-[#5F665D]">
-                  Редактируемые слоты (без вымышленных контактов)
+                  Преподаватели и контакты школы
                 </p>
               </div>
               <button
@@ -184,8 +186,21 @@ export const ContactsPage: React.FC<ContactsPageProps> = ({
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#2D332B]/15 px-3 py-1.5 text-xs font-medium text-[#2D332B] transition-colors hover:bg-[#EFEAE0]"
               >
                 <Pencil className="h-3.5 w-3.5 text-[#6F826E]" aria-hidden="true" />
-                <span>{editingContacts ? 'Закрыть' : 'Заполнить'}</span>
+                <span>{editingContacts ? 'Закрыть' : 'Изменить'}</span>
               </button>
+            </div>
+
+            {/* Teachers list */}
+            <div className="mt-5 border-b border-[#2D332B]/10 pb-5">
+              <p className="text-xs text-[#5F665D]">Создатели и преподаватели</p>
+              <ul className="mt-3 space-y-3">
+                {teamSlots.map((member) => (
+                  <li key={member.id}>
+                    <p className="text-base font-medium text-[#2D332B]">{member.name}</p>
+                    <p className="text-xs text-[#5F665D]">{member.roleLabel}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {editingContacts ? (
@@ -233,40 +248,28 @@ export const ContactsPage: React.FC<ContactsPageProps> = ({
             ) : (
               <dl className="mt-5 space-y-5">
                 {contactSlots.map((slot) => (
-                  <div key={slot.id} className="border-b border-[#2D332B]/8 pb-4 last:border-b-0 last:pb-0">
+                  <div
+                    key={slot.id}
+                    className="border-b border-[#2D332B]/8 pb-4 last:border-b-0 last:pb-0"
+                  >
                     <dt className="text-xs text-[#5F665D]">{slot.label}</dt>
-                    <dd
-                      className={`mt-1 text-base ${
-                        slot.isPlaceholder
-                          ? 'text-[#5F665D] italic'
-                          : 'font-medium text-[#2D332B]'
-                      }`}
-                    >
-                      {slot.value}
+                    <dd className="mt-1 text-base font-medium text-[#2D332B]">
+                      {slot.id === 'email' ? (
+                        <a
+                          href={`mailto:${slot.value}`}
+                          className="transition-colors hover:text-[#6F826E]"
+                        >
+                          {slot.value}
+                        </a>
+                      ) : (
+                        slot.value
+                      )}
                     </dd>
                     <p className="mt-1 text-xs text-[#5F665D]/85">{slot.hint}</p>
                   </div>
                 ))}
               </dl>
             )}
-          </div>
-
-          <div className="rounded-2xl border border-[#2D332B]/10 bg-[#EFEAE0]/70 p-6">
-            <div className="flex items-start gap-3">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#6F826E]" aria-hidden="true" />
-              <div className="text-xs leading-relaxed text-[#5F665D]">
-                <p className="font-semibold text-[#2D332B]">
-                  О режиме работы формы в проекте
-                </p>
-                <p className="mt-1.5">
-                  Эта страница спроектирована как честный визуальный макет для концепции
-                  D&amp;D Languages. Поля проходят полноценную проверку заполнения, однако
-                  реальная передача заявок не имитируется: перед открытием школы потребуется
-                  подключить внешний сервис приёма заявок (например, встроенную форму fo.ru,
-                  Telegram-бот или почтовый обработчик).
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 
