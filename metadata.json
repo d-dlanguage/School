@@ -1,0 +1,6 @@
+{
+  "name": "D&D Languages — LIVE THE LANGUAGE",
+  "description": "Языковая школа D&D Languages: английский и арабский языки через живое общение, практику, знакомство с культурой и интерактивный тест.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
