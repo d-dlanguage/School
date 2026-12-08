@@ -6,12 +6,12 @@ import {
 } from '../types';
 
 export const BRAND_IMAGES = {
-  heroDialogue: '/src/assets/images/hero_language_dialogue_1796724503287.jpg',
-  englishSession: '/src/assets/images/english_conversation_session_1796724503959.jpg',
-  arabicCulture: '/src/assets/images/arabic_calligraphy_culture_1796724503443.jpg',
-  kidsLearning: '/src/assets/images/kids_engaged_learning_1796724505110.jpg',
-  onlineWorkspace: '/src/assets/images/online_study_workspace_1796724505721.jpg',
-  realLifeTravel: '/src/assets/images/real_life_travel_culture_1796724507578.jpg',
+  heroDialogue: './images/hero_language_dialogue_1796724503287.jpg',
+  englishSession: './images/english_conversation_session_1796724503959.jpg',
+  arabicCulture: './images/arabic_calligraphy_culture_1796724503443.jpg',
+  kidsLearning: './images/kids_engaged_learning_1796724505110.jpg',
+  onlineWorkspace: './images/online_study_workspace_1796724505721.jpg',
+  realLifeTravel: './images/real_life_travel_culture_1796724507578.jpg',
 } as const;
 
 export const ARABIC_VOCABULARY: ArabicWordItem[] = [
